@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibe Coding | 느낌 있는 개발의 시작</title>
+    <!-- Google Fonts: Pretendard alternative via Noto Sans KR -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #a855f7;
+            --accent: #06b6d4;
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Utility Classes */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: var(--transition);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 0;
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            letter-spacing: -1px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.15) 0%, transparent 50%);
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            color: var(--text-dim);
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(99, 102, 241, 0.5);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            padding: 3rem 2rem;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            background: rgba(30, 41, 59, 0.8);
+        }
+
+        .icon-box {
+            width: 60px;
+            height: 60px;
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .feature-card p {
+            color: var(--text-dim);
+        }
+
+        /* Contact/Footer */
+        footer {
+            padding: 80px 0 40px;
+            background: #020617;
+            text-align: center;
+        }
+
+        .footer-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .copyright {
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero-content h1 { font-size: 3rem; }
+            .cta-group { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container">
+            <div class="logo">VIBE CODING</div>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#features">Features</a>
+                <a href="#start">Get Started</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="container hero-content">
+            <h1 class="reveal">코드에 <span style="color: var(--primary)">감각</span>을<br>리듬에 <span style="color: var(--secondary)">개발</span>을</h1>
+            <p class="reveal">단순한 프로그래밍을 넘어, 당신의 아이디어가 살아 숨쉬는 바이브를 만듭니다. 우리는 기술과 예술의 경계를 허뭅니다.</p>
+            <div class="cta-group reveal">
+                <a href="#features" class="btn btn-primary">바이브 경험하기</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>핵심 가치</h2>
+                <p style="color: var(--text-dim)">바이브 코딩이 추구하는 세 가지 철학</p>
+            </div>
+            <div class="feature-grid">
+                <div class="feature-card reveal">
+                    <div class="icon-box">⚡</div>
+                    <h3>빠른 템포</h3>
+                    <p>아이디어에서 프로토타입까지, 바이브 코딩만의 효율적인 워크플로우로 압도적인 속도를 제공합니다.</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="icon-box">✨</div>
+                    <h3>감각적 UI</h3>
+                    <p>사용자가 처음 마주하는 순간부터 매료될 수 있는 정교하고 현대적인 인터페이스를 설계합니다.</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="icon-box">🌈</div>
+                    <h3>유연한 구조</h3>
+                    <p>변화에 빠르게 대응할 수 있는 확장 가능한 코드 구조로 미래를 대비하는 개발을 지향합니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="start" class="features" style="background: linear-gradient(180deg, var(--bg), #020617);">
+        <div class="container reveal" style="text-align: center;">
+            <div class="section-header">
+                <h2>함께 시작해볼까요?</h2>
+                <p style="color: var(--text-dim); max-width: 600px; margin: 0 auto;">바이브 코딩은 언제나 새로운 리듬을 환영합니다. 당신의 프로젝트에 특별한 에너지를 더해 보세요.</p>
+            </div>
+            <button class="btn btn-primary" onclick="handleStart()">프로젝트 문의하기</button>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="logo" style="margin-bottom: 1rem;">VIBE CODING</div>
+            <p style="color: var(--text-dim);">Design with Rhythm, Code with Soul.</p>
+            <div class="copyright">
+                &copy; 2026 Vibe Coding. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll Reveal Animation
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+
+        window.addEventListener("scroll", reveal);
+
+        // Initial check for hero content
+        window.addEventListener("load", reveal);
+
+        // Custom Modal Logic (Instead of alert)
+        function handleStart() {
+            const feedback = document.createElement('div');
+            feedback.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: var(--card-bg);
+                padding: 2rem;
+                border-radius: 20px;
+                border: 1px solid var(--primary);
+                box-shadow: 0 0 50px rgba(0,0,0,0.5);
+                z-index: 2000;
+                text-align: center;
+                animation: fadeIn 0.3s ease;
+            `;
+            feedback.innerHTML = `
+                <h3 style="margin-bottom: 1rem">준비 중입니다!</h3>
+                <p style="color: var(--text-dim); margin-bottom: 1.5rem">바이브 코딩 정식 서비스 런칭을 기대해 주세요.</p>
+                <button class="btn btn-primary" style="padding: 0.5rem 1.5rem" onclick="this.parentElement.remove()">확인</button>
+            `;
+            document.body.appendChild(feedback);
+        }
+
+        // Smooth reveal for dynamic entrance
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translate(-50%, -60%); }
+                to { opacity: 1; transform: translate(-50%, -50%); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
